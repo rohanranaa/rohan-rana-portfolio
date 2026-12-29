@@ -7,6 +7,7 @@
 <meta name="description" content="Portfolio of Rohan Rana, Frontend Developer based in Tokyo, Japan. React, React Native, TypeScript, and real-time web interfaces." />
 <link rel="icon" href="data:," />
 <title>Rohan Rana — Frontend Developer in Tokyo</title>
+<script>document.documentElement.classList.add('js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -305,8 +306,241 @@
   .toast.show{opacity:1;transform:translate(-50%,0)}
   @media (max-width:560px){ .contact{padding:40px 24px} section{padding:44px 0} }
 </style>
+
+<style>
+  /* ================= motion layer ================= */
+  :root{
+    --ease:cubic-bezier(.22,.61,.21,1);
+    --spring:cubic-bezier(.34,1.45,.64,1);
+    --shadow-hover:0 26px 54px rgba(22,35,58,.15);
+  }
+  @media (prefers-color-scheme: dark){ :root{ --shadow-hover:0 26px 54px rgba(0,0,0,.5); } }
+  html,body{overflow-x:clip}
+  section[id]{scroll-margin-top:84px}
+  ::selection{background:var(--accent);color:#fff}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+  /* scroll progress */
+  #progress{
+    position:fixed;top:0;left:0;right:0;height:3px;z-index:60;pointer-events:none;
+    background:linear-gradient(90deg,var(--accent),#e8873a 55%,var(--indigo));
+    transform:scaleX(0);transform-origin:0 50%;
+  }
+
+  /* header */
+  header{transition:box-shadow .35s var(--ease)}
+  header.scrolled{box-shadow:0 10px 30px rgba(22,35,58,.10)}
+  .brand .dot{position:relative}
+  .brand .dot::after{
+    content:"";position:absolute;inset:-5px;border-radius:50%;
+    border:2px solid var(--accent);opacity:0;
+  }
+  @media (prefers-reduced-motion: no-preference){
+    .brand .dot::after{animation:ring 2.6s var(--ease) infinite}
+    @keyframes ring{0%{transform:scale(.55);opacity:.65}70%,100%{transform:scale(1.25);opacity:0}}
+  }
+  nav a{position:relative}
+  nav a::after{
+    content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;border-radius:2px;
+    background:var(--accent);transform:scaleX(0);transform-origin:0 50%;
+    transition:transform .3s var(--ease);
+  }
+  nav a:hover::after,nav a:focus-visible::after{transform:scaleX(1)}
+
+  /* buttons */
+  .btn{transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .2s ease,border-color .2s ease,filter .2s ease}
+  .btn svg{transition:transform .25s var(--ease)}
+  @media (hover:hover) and (pointer:fine){
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary:hover{box-shadow:0 12px 26px color-mix(in srgb,var(--accent) 38%,transparent)}
+    .btn-ghost:hover{box-shadow:0 10px 22px rgba(22,35,58,.10)}
+    .btn:hover svg{transform:translate(2px,-2px)}
+  }
+
+  /* hero ambience: two slow-drifting accent glows */
+  .hero{position:relative}
+  .hero::before,.hero::after{
+    content:"";position:absolute;border-radius:50%;pointer-events:none;z-index:0;
+  }
+  .hero::before{
+    width:540px;height:540px;top:-210px;right:0;
+    background:radial-gradient(circle,color-mix(in srgb,var(--accent) 17%,transparent) 0%,transparent 68%);
+  }
+  .hero::after{
+    width:460px;height:460px;bottom:-230px;left:0;
+    background:radial-gradient(circle,color-mix(in srgb,var(--indigo) 16%,transparent) 0%,transparent 68%);
+  }
+  @media (max-width:720px){
+    .hero::before{width:340px;height:340px;top:-130px;right:0}
+    .hero::after{width:300px;height:300px;bottom:-150px;left:0}
+  }
+  @media (prefers-reduced-motion: no-preference){
+    .hero::before{animation:drift1 16s ease-in-out infinite alternate}
+    .hero::after{animation:drift2 19s ease-in-out infinite alternate}
+    @keyframes drift1{from{transform:translate(0,0) scale(1)}to{transform:translate(-46px,34px) scale(1.12)}}
+    @keyframes drift2{from{transform:translate(0,0) scale(1.08)}to{transform:translate(40px,-28px) scale(.96)}}
+  }
+  .hero-grid{position:relative;z-index:1}
+
+  /* hero entrance */
+  @media (prefers-reduced-motion: no-preference){
+    .js .hero .rise{animation:riseIn .9s var(--ease) backwards;animation-delay:var(--d,0s)}
+    @keyframes riseIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+  }
+  .role{display:flex;align-items:center;gap:12px}
+  .role::before{
+    content:"";width:30px;height:2px;border-radius:2px;background:var(--accent);flex:none;
+    transform-origin:0 50%;
+  }
+  @media (prefers-reduced-motion: no-preference){
+    .js .role::before{animation:growLine .8s var(--ease) .15s backwards}
+    @keyframes growLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  }
+  h1 .grad{
+    background:linear-gradient(92deg,var(--accent) 0%,#e8873a 42%,var(--indigo) 100%);
+    background-size:200% 100%;background-position:0% 50%;
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:transparent;
+  }
+  @media (prefers-reduced-motion: no-preference){
+    h1 .grad{animation:gradShift 7s ease-in-out infinite alternate}
+    @keyframes gradShift{from{background-position:0% 50%}to{background-position:100% 50%}}
+  }
+  .hero-card{position:relative;overflow:hidden}
+  .hero-card::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:3px;
+    background:linear-gradient(90deg,var(--accent),#e8873a,var(--indigo));
+    transform-origin:0 50%;
+  }
+  @media (prefers-reduced-motion: no-preference){
+    .js .hero-card::before{animation:growLine 1.1s var(--ease) .55s backwards}
+  }
+  .fact dd{transition:transform .25s var(--ease)}
+  @media (hover:hover) and (pointer:fine){ .fact:hover dd{transform:translateX(-3px)} }
+
+  /* scroll reveal */
+  @media (prefers-reduced-motion: no-preference){
+    .js [data-reveal]{
+      opacity:0;transform:translateY(28px);
+      transition:opacity .75s var(--ease),transform .75s var(--ease);
+      transition-delay:var(--rd,0ms);
+    }
+    .js [data-reveal="left"]{transform:translateX(-30px)}
+    .js [data-reveal="right"]{transform:translateX(30px)}
+    .js [data-reveal="zoom"]{transform:translateY(18px) scale(.965)}
+    .js [data-reveal].in{opacity:1;transform:none}
+    @media (max-width:720px){
+      .js [data-reveal="left"],.js [data-reveal="right"]{transform:translateY(26px)}
+      .js [data-reveal].in{transform:none}
+    }
+    .js [data-reveal].done{
+      transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease);
+      transition-delay:0ms;
+    }
+  }
+
+  /* section heading underline sweep */
+  .sec-head{position:relative}
+  .sec-head::after{
+    content:"";position:absolute;left:0;bottom:-12px;width:66px;height:3px;border-radius:3px;
+    background:linear-gradient(90deg,var(--accent),#e8873a);
+    transform:scaleX(0);transform-origin:0 50%;
+    transition:transform .8s var(--ease) .25s;
+  }
+  .sec-head.in::after{transform:scaleX(1)}
+  @media (prefers-reduced-motion: reduce){ .sec-head::after{transform:scaleX(1);transition:none} }
+
+  /* card hover lift */
+  .stat,.skill-group,.edu,.project,.hero-card,.lang{
+    transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease);
+  }
+  @media (hover:hover) and (pointer:fine){
+    .stat:hover,.skill-group:hover,.edu:hover,.hero-card:hover{
+      transform:translateY(-4px);box-shadow:var(--shadow-hover);
+      border-color:color-mix(in srgb,var(--accent) 32%,var(--line));
+    }
+    .project:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover)}
+    .lang:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+  }
+
+  /* skill pills stagger in, then lift on hover */
+  .chips li{transition:transform .25s var(--spring),background .25s ease,color .25s ease}
+  @media (prefers-reduced-motion: no-preference){
+    .js .skill-group .chips li{opacity:0}
+    .js .skill-group.in .chips li{
+      opacity:1;
+      animation:pillIn .55s var(--spring) backwards;
+      animation-delay:calc(140ms + var(--i,0)*55ms);
+    }
+    @keyframes pillIn{from{opacity:0;transform:translateY(12px) scale(.88)}to{opacity:1;transform:none}}
+  }
+  @media (hover:hover) and (pointer:fine){
+    .chips li:hover{background:var(--accent);color:#fff;transform:translateY(-3px) scale(1.04)}
+    .tags li{transition:transform .25s var(--spring),border-color .25s ease,color .25s ease}
+    .tags li:hover{transform:translateY(-2px);border-color:var(--accent);color:var(--accent)}
+  }
+
+  /* project points + storefront micro-motion */
+  .project ul.points li::before{transition:transform .3s var(--spring)}
+  @media (hover:hover) and (pointer:fine){
+    .project ul.points li:hover::before{transform:rotate(225deg) scale(1.25)}
+  }
+  .ushop-product{transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+  .ushop-product img{transition:transform .45s var(--ease)}
+  @media (hover:hover) and (pointer:fine){
+    .ushop-product:hover{transform:translateY(-3px);box-shadow:0 10px 20px rgba(22,35,58,.12)}
+    .ushop-product:hover img{transform:scale(1.06)}
+  }
+
+  /* live waveform draws itself when the card arrives */
+  @media (prefers-reduced-motion: no-preference){
+    .js .project .wave .trace,.js .project .wave .trace2{stroke-dasharray:100;stroke-dashoffset:100}
+    .js .project.in .wave .trace{animation:draw 1.9s var(--ease) .25s forwards}
+    .js .project.in .wave .trace2{animation:draw 1.9s var(--ease) .6s forwards}
+    @keyframes draw{to{stroke-dashoffset:0}}
+  }
+
+  /* timeline line grows, dots pop */
+  @media (prefers-reduced-motion: no-preference){
+    .js .timeline::before{transform:scaleY(0);transform-origin:50% 0;transition:transform 1.5s var(--ease) .1s}
+    .js .timeline.in::before{transform:scaleY(1)}
+    .js .timeline li.in::before{animation:dotPop .6s var(--spring) .15s backwards}
+    @keyframes dotPop{0%{transform:scale(.3)}60%{transform:scale(1.35)}100%{transform:scale(1)}}
+  }
+  .timeline li::before{transition:box-shadow .3s ease}
+  @media (hover:hover) and (pointer:fine){
+    .timeline li:hover::before{box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 18%,transparent)}
+  }
+
+  /* contact sheen sweep on arrival */
+  .contact{position:relative;overflow:hidden}
+  .contact::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.14) 50%,transparent 65%);
+    transform:translateX(-120%);
+  }
+  @media (prefers-reduced-motion: no-preference){
+    .contact.in::before{animation:sheen 1.4s var(--ease) .35s forwards}
+    @keyframes sheen{to{transform:translateX(120%)}}
+  }
+  .contact > *{position:relative;z-index:1}
+
+  /* reduced motion + print: everything simply present */
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .js [data-reveal],.js .skill-group .chips li{opacity:1!important;transform:none!important}
+    #progress{display:none}
+  }
+  @media print{
+    #progress{display:none}
+    .js [data-reveal],.js .skill-group .chips li{opacity:1!important;transform:none!important}
+    .hero::before,.hero::after{display:none}
+  }
+</style>
 </head>
 <body>
+<div id="progress" aria-hidden="true"></div>
 
 <header>
   <div class="wrap nav">
@@ -328,15 +562,15 @@
   <div class="hero">
     <div class="hero-grid">
       <div>
-        <p class="role">Frontend Developer · Tokyo, Japan</p>
-        <h1>Rohan Rana</h1>
-        <p class="lede">I build fast, reliable web and mobile interfaces with <strong>React, React Native, and TypeScript</strong> — from real-time healthcare dashboards streaming live device data to a full e-commerce platform owned end to end.</p>
-        <div class="cta-row">
+        <p class="role rise" style="--d:.05s">Frontend Developer · Tokyo, Japan</p>
+        <h1 class="rise" style="--d:.16s">Rohan <span class="grad">Rana</span></h1>
+        <p class="lede rise" style="--d:.3s">I build fast, reliable web and mobile interfaces with <strong>React, React Native, and TypeScript</strong> — from real-time healthcare dashboards streaming live device data to a full e-commerce platform owned end to end.</p>
+        <div class="cta-row rise" style="--d:.44s">
           <a class="btn btn-primary" href="#work">View featured work</a>
           <a class="btn btn-ghost" href="mailto:rohanranag1999@gmail.com">rohanranag1999@gmail.com</a>
         </div>
       </div>
-      <aside class="hero-card" aria-label="Profile summary">
+      <aside class="hero-card rise" style="--d:.38s" aria-label="Profile summary">
         <h2>At a glance</h2>
         <dl style="margin:0">
           <div class="fact"><dt>Based in</dt><dd>Tokyo, Japan</dd></div>
@@ -351,26 +585,26 @@
 
   <!-- ABOUT -->
   <section id="about">
-    <div class="sec-head"><span class="no">01</span><h2>About</h2></div>
+    <div class="sec-head" data-reveal><span class="no">01</span><h2>About</h2></div>
     <div class="about-grid">
-      <div>
+      <div data-reveal="left">
         <p>I'm a frontend developer with <strong>over three years of experience</strong> across frontend and full-stack development, now based in Tokyo, with Japanese at <strong>JLPT N3</strong> level, studying at Kyoshi Language Academy in Shinjuku.</p>
         <p>At <strong>AgVa Healthcare</strong> in Noida, I built real-time interfaces that display live ventilator and medical-device data, working closely with backend and Android teams — and reduced frontend loading time by <strong>25%</strong>.</p>
         <p>Since April 2026 I've been building a <strong>freelance e-commerce platform</strong> across web and mobile with full end-to-end ownership: requirements and design, REST API and MongoDB design, implementation, and delivery.</p>
       </div>
       <div class="stat-stack">
-        <div class="stat"><div class="big">3<span>+</span> years</div><div class="cap">Frontend and full-stack development experience</div></div>
-        <div class="stat"><div class="big">25<span>%</span> faster</div><div class="cap">Frontend loading time reduction at AgVa Healthcare</div></div>
-        <div class="stat"><div class="big">Web <span>+</span> mobile</div><div class="cap">One e-commerce platform, owned end to end</div></div>
+        <div class="stat" data-reveal="right"><div class="big"><span data-count="3">3</span><span>+</span> years</div><div class="cap">Frontend and full-stack development experience</div></div>
+        <div class="stat" data-reveal="right" style="--rd:110ms"><div class="big"><span data-count="25">25</span><span>%</span> faster</div><div class="cap">Frontend loading time reduction at AgVa Healthcare</div></div>
+        <div class="stat" data-reveal="right" style="--rd:220ms"><div class="big">Web <span>+</span> mobile</div><div class="cap">One e-commerce platform, owned end to end</div></div>
       </div>
     </div>
   </section>
 
   <!-- SKILLS -->
   <section id="skills">
-    <div class="sec-head"><span class="no">02</span><h2>Skills</h2></div>
+    <div class="sec-head" data-reveal><span class="no">02</span><h2>Skills</h2></div>
     <div class="skill-groups">
-      <div class="skill-group">
+      <div class="skill-group" data-reveal>
         <h3>Frontend</h3>
         <p class="sub">Interfaces for web, built with modern frameworks.</p>
         <ul class="chips">
@@ -378,21 +612,21 @@
           <li>Vue.js</li><li>Svelte</li><li>Redux</li><li>Tailwind CSS</li><li>Bootstrap</li>
         </ul>
       </div>
-      <div class="skill-group">
+      <div class="skill-group" data-reveal style="--rd:90ms">
         <h3>Mobile &amp; real-time</h3>
         <p class="sub">Cross-platform apps and live-updating data.</p>
         <ul class="chips">
           <li>React Native</li><li>WebSockets</li><li>Socket.IO</li><li>REST APIs</li>
         </ul>
       </div>
-      <div class="skill-group">
+      <div class="skill-group" data-reveal style="--rd:180ms">
         <h3>Backend &amp; data</h3>
         <p class="sub">APIs and data layers behind the interface.</p>
         <ul class="chips">
           <li>Node.js</li><li>MongoDB (basic)</li><li>Firebase</li>
         </ul>
       </div>
-      <div class="skill-group">
+      <div class="skill-group" data-reveal style="--rd:270ms">
         <h3>Delivery</h3>
         <p class="sub">Shipping reliably, from container to release.</p>
         <ul class="chips">
@@ -404,9 +638,9 @@
 
   <!-- WORK -->
   <section id="work">
-    <div class="sec-head"><span class="no">03</span><h2>Featured work</h2></div>
+    <div class="sec-head" data-reveal><span class="no">03</span><h2>Featured work</h2></div>
 
-    <article class="project">
+    <article class="project" data-reveal="zoom">
       <div class="project-grid">
         <div class="project-body">
           <p class="when">Apr 2026 — Present</p>
@@ -488,7 +722,7 @@
       </div>
     </article>
 
-    <article class="project">
+    <article class="project" data-reveal="zoom">
       <div class="project-grid">
         <div class="project-body">
           <p class="when">Mar 2023 — Jul 2025</p>
@@ -509,12 +743,12 @@
               <line class="grid-line" x1="0" y1="28" x2="320" y2="28"/>
               <line class="grid-line" x1="0" y1="55" x2="320" y2="55"/>
               <line class="grid-line" x1="0" y1="82" x2="320" y2="82"/>
-              <path class="trace" d="M0,78 C30,78 40,30 70,30 C100,30 105,78 140,78 C170,78 180,30 210,30 C240,30 245,78 280,78 L320,78"/>
-              <path class="trace2" d="M0,92 L60,92 L78,58 L96,92 L170,92 L188,58 L206,92 L280,92 L298,58 L320,92"/>
+              <path class="trace" pathLength="100" d="M0,78 C30,78 40,30 70,30 C100,30 105,78 140,78 C170,78 180,30 210,30 C240,30 245,78 280,78 L320,78"/>
+              <path class="trace2" pathLength="100" d="M0,92 L60,92 L78,58 L96,92 L170,92 L188,58 L206,92 L280,92 L298,58 L320,92"/>
             </svg>
           </div>
           <div class="metric">
-            <div class="num">−25%</div>
+            <div class="num">−<span data-count="25">25</span>%</div>
             <div class="cap">frontend loading time, through performance work on the production interface</div>
           </div>
         </div>
@@ -524,22 +758,22 @@
 
   <!-- EXPERIENCE -->
   <section id="experience">
-    <div class="sec-head"><span class="no">04</span><h2>Experience</h2></div>
+    <div class="sec-head" data-reveal><span class="no">04</span><h2>Experience</h2></div>
     <ol class="timeline">
-      <li>
+      <li data-reveal="left">
         <p class="when">Apr 2026 — Present</p>
         <h3>Freelance Developer — E-commerce Platform</h3>
         <p class="org">Web + mobile</p>
         <p class="desc">End-to-end ownership of an e-commerce platform: requirements and design, REST API and MongoDB design, implementation, and delivery.</p>
         <a class="project-url" href="https://uushop.netlify.app/" target="_blank" rel="noopener noreferrer">uushop.netlify.app ↗</a>
       </li>
-      <li>
+      <li data-reveal="left" style="--rd:110ms">
         <p class="when">Mar 2023 — Jul 2025</p>
         <h3>Frontend Developer</h3>
         <p class="org">AgVa Healthcare · Noida, India</p>
         <p class="desc">Built real-time interfaces displaying live ventilator and device data, collaborating with backend and Android teams. Reduced frontend loading time by 25%.</p>
       </li>
-      <li>
+      <li data-reveal="left" style="--rd:220ms">
         <p class="when">Aug 2022 — Jan 2023</p>
         <h3>Intern</h3>
         <p class="org">AAA2 Innovate</p>
@@ -550,22 +784,22 @@
 
   <!-- EDUCATION -->
   <section id="education">
-    <div class="sec-head"><span class="no">05</span><h2>Education &amp; languages</h2></div>
+    <div class="sec-head" data-reveal><span class="no">05</span><h2>Education &amp; languages</h2></div>
     <div class="edu-grid">
-      <div class="edu">
+      <div class="edu" data-reveal="left">
         <p class="when">Jul 2025 — Present</p>
         <h3>Japanese Language Studies</h3>
         <p class="org">Kyoshi Language Academy · Shinjuku, Tokyo</p>
         <p class="note">Japanese at <strong>JLPT N3</strong> level. Currently studying Japanese in Tokyo, alongside freelance development work.</p>
       </div>
-      <div class="edu">
+      <div class="edu" data-reveal="right" style="--rd:110ms">
         <p class="when">2018 — 2022</p>
         <h3>B.Tech, Mechanical Engineering</h3>
         <p class="org">J.C. Bose University</p>
         <p class="note">Graduated with a CGPA of 7.5, before moving into software development.</p>
       </div>
     </div>
-    <div class="lang-row">
+    <div class="lang-row" data-reveal>
       <span class="lang">English <span>· business level</span></span>
       <span class="lang">Japanese <span>· JLPT N3</span></span>
     </div>
@@ -573,7 +807,7 @@
 
   <!-- CONTACT -->
   <section id="contact" style="border-top:none;padding-top:8px">
-    <div class="contact">
+    <div class="contact" data-reveal="zoom">
       <h2>Let's build something fast and reliable.</h2>
       <p>I'm based in Tokyo and happy to discuss frontend roles, freelance projects, or anything in between. The quickest way to reach me is email.</p>
       <div class="cta-row">
@@ -621,6 +855,59 @@
       show(email);
     }
   });
+  /* ---- motion: scroll reveal, counters, progress ---- */
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll('.chips').forEach(function(list){
+    Array.prototype.forEach.call(list.children, function(li, i){ li.style.setProperty('--i', i); });
+  });
+
+  function runCounter(el){
+    var target = parseInt(el.getAttribute('data-count'), 10);
+    if (isNaN(target) || reduceMotion) { el.textContent = target; return; }
+    var start = null, dur = 1150;
+    function tick(now){
+      if (!start) start = now;
+      var t = Math.min((now - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = Math.round(target * eased);
+      if (t < 1) requestAnimationFrame(tick);
+    }
+    el.textContent = '0';
+    requestAnimationFrame(tick);
+  }
+
+  var revealEls = document.querySelectorAll('[data-reveal], .timeline');
+  function showEl(el){
+    el.classList.add('in');
+    el.querySelectorAll('[data-count]').forEach(runCounter);
+    setTimeout(function(){ el.classList.add('done'); }, 1050);
+  }
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    revealEls.forEach(function(el){ el.classList.add('in','done'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) { showEl(entry.target); io.unobserve(entry.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px 60px 0px' });
+    revealEls.forEach(function(el){ io.observe(el); });
+  }
+
+  var progress = document.getElementById('progress');
+  var header = document.querySelector('header');
+  var ticking = false;
+  function onScroll(){
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var y = window.scrollY || 0;
+    if (progress) progress.style.transform = 'scaleX(' + (max > 0 ? Math.min(y / max, 1) : 0) + ')';
+    if (header) header.classList.toggle('scrolled', y > 8);
+    ticking = false;
+  }
+  window.addEventListener('scroll', function(){
+    if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+  }, { passive: true });
+  onScroll();
 })();
 </script>
 </body>
