@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Portfolio of Rohan Rana, Frontend Developer based in Tokyo, Japan. React, React Native, TypeScript, and real-time web interfaces." />
+<link rel="icon" href="data:," />
+<title>Rohan Rana — Frontend Developer in Tokyo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  button, a.btn, nav a { min-height: 2.25rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+</style>
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#f5f7fa; --surface:#ffffff; --surface-2:#eef2f7;
+    --ink:#16233a; --muted:#5a6a82; --faint:#8494ab;
+    --line:#dde4ee; --accent:#c93b22; --accent-ink:#ffffff;
+    --indigo:#24406e; --indigo-soft:#e7edf6;
+    --teal:#0f766e;
+    --shadow:0 18px 44px rgba(22,35,58,.09);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1420; --surface:#141e2e; --surface-2:#1a2639;
+      --ink:#eaf0f8; --muted:#a7b6ca; --faint:#7e90a9;
+      --line:#26344a; --accent:#e0583d; --accent-ink:#ffffff;
+      --indigo:#9db9e2; --indigo-soft:#1c2c47;
+      --teal:#2dd4bf;
+      --shadow:0 18px 44px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Manrope",-apple-system,"Segoe UI",sans-serif;
+    font-size:17px; line-height:1.65; -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  /* ---------- nav ---------- */
+  header{
+    position:sticky; top:0; z-index:20;
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;gap:8px;padding-top:10px;padding-bottom:10px}
+  .brand{font-weight:800;letter-spacing:-.02em;text-decoration:none;font-size:1.05rem;margin-right:auto;display:flex;align-items:center;gap:10px;min-height:36px}
+  .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);flex:none}
+  nav{display:flex;gap:2px}
+  nav a{
+    text-decoration:none;color:var(--muted);font-weight:600;font-size:.92rem;
+    padding:8px 12px;border-radius:999px;display:inline-flex;align-items:center;
+  }
+  nav a:hover{color:var(--ink);background:var(--surface-2)}
+  .nav .btn{margin-left:8px}
+  @media (max-width:720px){ nav{display:none} }
+
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+    font-weight:700;font-size:.95rem;padding:10px 20px;border-radius:999px;
+    border:1px solid transparent;cursor:pointer;font-family:inherit;
+    transition:transform .15s ease, background .15s ease, border-color .15s ease;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:var(--accent);color:var(--accent-ink)}
+  .btn-primary:hover{filter:brightness(1.07)}
+  .btn-ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--faint)}
+  .btn svg{flex:none}
+
+  /* ---------- hero ---------- */
+  .hero{padding:72px 0 56px}
+  .hero-grid{display:grid;grid-template-columns:1.35fr .85fr;gap:48px;align-items:start}
+  .role{
+    font-family:"IBM Plex Mono",monospace;font-size:.85rem;color:var(--accent);
+    letter-spacing:.04em;margin:0 0 14px;font-weight:500;
+  }
+  h1{
+    font-size:clamp(2.9rem,7.5vw,4.9rem);line-height:1.02;letter-spacing:-.035em;
+    margin:0 0 20px;font-weight:800;
+  }
+  .lede{font-size:1.22rem;color:var(--muted);max-width:34em;margin:0 0 30px;line-height:1.6}
+  .lede strong{color:var(--ink);font-weight:700}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .hero-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;box-shadow:var(--shadow);
+  }
+  .hero-card h2{font-size:.82rem;text-transform:uppercase;letter-spacing:.12em;color:var(--faint);margin:0 0 18px;font-weight:700}
+  .fact{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+  .fact:first-of-type{border-top:none;padding-top:0}
+  .fact dt{color:var(--muted);font-size:.92rem;font-weight:600}
+  .fact dd{margin:0;font-weight:700;text-align:right;font-size:.98rem}
+  .fact dd a{color:var(--indigo);text-decoration:none;word-break:break-all}
+  .fact dd a:hover{text-decoration:underline}
+  @media (max-width:860px){
+    .hero{padding:44px 0 40px}
+    .hero-grid{grid-template-columns:1fr;gap:34px}
+  }
+
+  /* ---------- sections ---------- */
+  section{padding:56px 0}
+  section + section{border-top:1px solid var(--line)}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:30px}
+  .sec-head .no{font-family:"IBM Plex Mono",monospace;color:var(--accent);font-size:.9rem;font-weight:500}
+  .sec-head h2{font-size:clamp(1.7rem,4vw,2.3rem);letter-spacing:-.025em;margin:0;font-weight:800}
+  .about-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:48px}
+  .about-grid p{margin:0 0 18px;color:var(--muted);font-size:1.06rem}
+  .about-grid p strong{color:var(--ink)}
+  .stat-stack{display:grid;gap:14px;align-content:start}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
+  .stat .big{font-size:2rem;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+  .stat .big span{color:var(--accent)}
+  .stat .cap{color:var(--muted);font-size:.93rem;margin-top:4px}
+  @media (max-width:860px){ .about-grid{grid-template-columns:1fr;gap:30px} }
+
+  /* ---------- skills ---------- */
+  .skill-groups{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .skill-group{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .skill-group h3{margin:0 0 6px;font-size:1.05rem;letter-spacing:-.01em}
+  .skill-group .sub{color:var(--muted);font-size:.92rem;margin:0 0 16px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+  .chips li{
+    background:var(--indigo-soft);color:var(--indigo);
+    font-size:.88rem;font-weight:700;padding:6px 13px;border-radius:999px;
+  }
+  @media (prefers-color-scheme: dark){ .chips li{color:var(--ink)} }
+  @media (max-width:720px){ .skill-groups{grid-template-columns:1fr} }
+
+  /* ---------- work ---------- */
+  .project{
+    background:var(--surface);border:1px solid var(--line);border-radius:22px;
+    overflow:hidden;box-shadow:var(--shadow);
+  }
+  .project + .project{margin-top:26px}
+  .project-grid{display:grid;grid-template-columns:1.05fr .95fr}
+  .project-body{padding:34px}
+  .project .when{font-family:"IBM Plex Mono",monospace;font-size:.84rem;color:var(--accent);margin:0 0 10px;font-weight:500}
+  .project h3{font-size:1.65rem;letter-spacing:-.025em;margin:0 0 6px;line-height:1.2}
+  .project .where{color:var(--muted);font-weight:600;margin:0 0 18px}
+  .project .desc{color:var(--muted);margin:0 0 18px}
+  .project ul.points{margin:0 0 22px;padding:0;list-style:none}
+  .project ul.points li{padding:7px 0 7px 26px;position:relative;color:var(--muted)}
+  .project ul.points li strong{color:var(--ink)}
+  .project ul.points li::before{
+    content:"";position:absolute;left:2px;top:16px;width:8px;height:8px;border-radius:2px;
+    background:var(--accent);transform:rotate(45deg);
+  }
+  .tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+  .tags li{border:1px solid var(--line);color:var(--muted);font-size:.84rem;font-weight:700;padding:5px 12px;border-radius:999px}
+
+  /* abstract UI panels (illustration, not screenshots) */
+  .panel{background:var(--surface-2);border-left:1px solid var(--line);padding:34px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+  .mock{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .mock .bar{display:flex;gap:6px;margin-bottom:16px}
+  .mock .bar i{width:9px;height:9px;border-radius:50%;background:var(--line);display:block}
+  .mock .bar i:first-child{background:var(--accent)}
+  .mock .row{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+  .mock .row:first-of-type{border-top:none}
+  .mock .thumb{width:42px;height:42px;border-radius:10px;background:var(--indigo-soft);flex:none}
+  .mock .thumb.alt{background:color-mix(in srgb, var(--accent) 16%, var(--surface))}
+  .mock .lines{flex:1}
+  .mock .lines i{display:block;height:9px;border-radius:5px;background:var(--line);margin:5px 0}
+  .mock .lines i.short{width:55%}
+  .mock .price{font-family:"IBM Plex Mono",monospace;font-weight:500;color:var(--indigo);font-size:.9rem}
+  .panel .metric{
+    background:var(--indigo);color:#fff;border-radius:14px;padding:22px;
+    display:flex;align-items:center;gap:20px;
+  }
+  @media (prefers-color-scheme: dark){ .panel .metric{background:var(--indigo-soft);color:var(--ink)} }
+  .panel .metric .num{font-size:2.6rem;font-weight:800;letter-spacing:-.03em;line-height:1}
+  .panel .metric .cap{font-size:.95rem;opacity:.88;line-height:1.45}
+  .wave{width:100%;height:auto;display:block}
+  .wave .grid-line{stroke:var(--line);stroke-width:1}
+  .wave .trace{fill:none;stroke:var(--teal);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+  .wave .trace2{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;opacity:.75}
+  .live{display:inline-flex;align-items:center;gap:8px;font-family:"IBM Plex Mono",monospace;font-size:.82rem;color:var(--muted)}
+  .live i{width:8px;height:8px;border-radius:50%;background:var(--teal);display:block}
+  @media (prefers-reduced-motion: no-preference){
+    .live i{animation:pulse 1.8s ease-in-out infinite}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+  }
+  @media (max-width:860px){
+    .project-grid{grid-template-columns:1fr}
+    .panel{border-left:none;border-top:1px solid var(--line);padding:26px}
+    .project-body{padding:28px 24px}
+  }
+
+  /* ---------- timeline ---------- */
+  .timeline{list-style:none;margin:0;padding:0;position:relative}
+  .timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--line)}
+  .timeline li{position:relative;padding:0 0 34px 44px}
+  .timeline li:last-child{padding-bottom:4px}
+  .timeline li::before{
+    content:"";position:absolute;left:0;top:7px;width:16px;height:16px;border-radius:50%;
+    background:var(--bg);border:3px solid var(--accent);
+  }
+  .timeline .when{font-family:"IBM Plex Mono",monospace;font-size:.85rem;color:var(--accent);font-weight:500;margin:0 0 4px}
+  .timeline h3{margin:0;font-size:1.22rem;letter-spacing:-.015em}
+  .timeline .org{color:var(--muted);font-weight:600;margin:2px 0 8px}
+  .timeline .desc{color:var(--muted);margin:0;max-width:44em}
+
+  /* ---------- education ---------- */
+  .edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .edu{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .edu .when{font-family:"IBM Plex Mono",monospace;font-size:.84rem;color:var(--accent);margin:0 0 10px;font-weight:500}
+  .edu h3{margin:0 0 4px;font-size:1.18rem;letter-spacing:-.015em;line-height:1.35}
+  .edu .org{color:var(--muted);font-weight:600;margin:0 0 10px}
+  .edu .note{color:var(--muted);margin:0;font-size:.96rem}
+  .lang-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .lang{
+    background:var(--surface);border:1px solid var(--line);border-radius:999px;
+    padding:9px 18px;font-weight:700;font-size:.95rem;
+  }
+  .lang span{color:var(--muted);font-weight:600}
+  @media (max-width:720px){ .edu-grid{grid-template-columns:1fr} }
+
+  /* ---------- contact ---------- */
+  .contact{
+    background:var(--indigo);color:#fff;border-radius:24px;padding:52px 44px;
+    text-align:center;
+  }
+  @media (prefers-color-scheme: dark){ .contact{background:var(--surface-2);color:var(--ink);border:1px solid var(--line)} }
+  .contact h2{font-size:clamp(1.9rem,5vw,2.7rem);letter-spacing:-.03em;margin:0 0 14px;line-height:1.15}
+  .contact p{opacity:.88;max-width:36em;margin:0 auto 30px}
+  .contact .cta-row{justify-content:center}
+  .contact .btn-ghost{background:transparent;color:inherit;border-color:color-mix(in srgb, currentColor 45%, transparent)}
+  .contact .btn-ghost:hover{border-color:currentColor}
+  .email-line{font-family:"IBM Plex Mono",monospace;font-size:.8rem;margin-top:26px;opacity:.9}
+  footer{padding:34px 0 44px;color:var(--faint);font-size:.9rem;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+  .toast{
+    position:fixed;left:50%;bottom:calc(24px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    transform:translate(-50%,16px);background:var(--ink);color:var(--bg);
+    padding:12px 22px;border-radius:999px;font-weight:700;font-size:.94rem;
+    opacity:0;pointer-events:none;transition:opacity .25s ease, transform .25s ease;z-index:30;
+    box-shadow:var(--shadow);max-width:calc(100vw - 32px);text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  @media (max-width:560px){ .contact{padding:40px 24px} section{padding:44px 0} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><span class="dot" aria-hidden="true"></span>Rohan Rana</a>
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+    </nav>
+    <a class="btn btn-primary" href="mailto:rohanranag1999@gmail.com">Email me</a>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-grid">
+      <div>
+        <p class="role">Frontend Developer · Tokyo, Japan</p>
+        <h1>Rohan Rana</h1>
+        <p class="lede">I build fast, reliable web and mobile interfaces with <strong>React, React Native, and TypeScript</strong> — from real-time healthcare dashboards streaming live device data to a full e-commerce platform owned end to end.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#work">View featured work</a>
+          <a class="btn btn-ghost" href="mailto:rohanranag1999@gmail.com">rohanranag1999@gmail.com</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="Profile summary">
+        <h2>At a glance</h2>
+        <dl style="margin:0">
+          <div class="fact"><dt>Based in</dt><dd>Tokyo, Japan</dd></div>
+          <div class="fact"><dt>Experience</dt><dd>3+ years, frontend &amp; full-stack</dd></div>
+          <div class="fact"><dt>Core stack</dt><dd>React · React Native · TypeScript</dd></div>
+          <div class="fact"><dt>Languages</dt><dd>English (business) · Japanese (studying)</dd></div>
+          <div class="fact"><dt>Contact</dt><dd><a href="mailto:rohanranag1999@gmail.com">rohanranag1999@gmail.com</a></dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="sec-head"><span class="no">01</span><h2>About</h2></div>
+    <div class="about-grid">
+      <div>
+        <p>I'm a frontend developer with <strong>over three years of experience</strong> across frontend and full-stack development, now based in Tokyo and studying Japanese at Kyoshi Language Academy in Shinjuku.</p>
+        <p>At <strong>AgVa Healthcare</strong> in Noida, I built real-time interfaces that display live ventilator and medical-device data, working closely with backend and Android teams — and reduced frontend loading time by <strong>25%</strong>.</p>
+        <p>Since April 2026 I've been building a <strong>freelance e-commerce platform</strong> across web and mobile with full end-to-end ownership: requirements and design, REST API and MongoDB design, implementation, and delivery.</p>
+      </div>
+      <div class="stat-stack">
+        <div class="stat"><div class="big">3<span>+</span> years</div><div class="cap">Frontend and full-stack development experience</div></div>
+        <div class="stat"><div class="big">25<span>%</span> faster</div><div class="cap">Frontend loading time reduction at AgVa Healthcare</div></div>
+        <div class="stat"><div class="big">Web <span>+</span> mobile</div><div class="cap">One e-commerce platform, owned end to end</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="sec-head"><span class="no">02</span><h2>Skills</h2></div>
+    <div class="skill-groups">
+      <div class="skill-group">
+        <h3>Frontend</h3>
+        <p class="sub">Interfaces for web, built with modern frameworks.</p>
+        <ul class="chips">
+          <li>React.js</li><li>TypeScript</li><li>JavaScript</li><li>Next.js</li>
+          <li>Vue.js</li><li>Svelte</li><li>Redux</li><li>Tailwind CSS</li><li>Bootstrap</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>Mobile &amp; real-time</h3>
+        <p class="sub">Cross-platform apps and live-updating data.</p>
+        <ul class="chips">
+          <li>React Native</li><li>WebSockets</li><li>Socket.IO</li><li>REST APIs</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>Backend &amp; data</h3>
+        <p class="sub">APIs and data layers behind the interface.</p>
+        <ul class="chips">
+          <li>Node.js</li><li>MongoDB (basic)</li><li>Firebase</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>Delivery</h3>
+        <p class="sub">Shipping reliably, from container to release.</p>
+        <ul class="chips">
+          <li>Docker</li><li>CI/CD</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="sec-head"><span class="no">03</span><h2>Featured work</h2></div>
+
+    <article class="project">
+      <div class="project-grid">
+        <div class="project-body">
+          <p class="when">Apr 2026 — Present</p>
+          <h3>E-commerce platform</h3>
+          <p class="where">Freelance · Web + mobile</p>
+          <p class="desc">A complete e-commerce platform spanning web and mobile, built and delivered single-handedly from first requirements to release.</p>
+          <ul class="points">
+            <li><strong>End-to-end ownership</strong> — requirements gathering and product design</li>
+            <li><strong>API &amp; data design</strong> — REST API and MongoDB schema design</li>
+            <li><strong>Implementation &amp; delivery</strong> — built and shipped across web and mobile</li>
+          </ul>
+          <ul class="tags"><li>Web</li><li>Mobile</li><li>REST APIs</li><li>MongoDB</li></ul>
+        </div>
+        <div class="panel" aria-hidden="true">
+          <div class="mock">
+            <div class="bar"><i></i><i></i><i></i></div>
+            <div class="row"><div class="thumb"></div><div class="lines"><i></i><i class="short"></i></div></div>
+            <div class="row"><div class="thumb alt"></div><div class="lines"><i></i><i class="short"></i></div></div>
+            <div class="row"><div class="thumb"></div><div class="lines"><i></i><i class="short"></i></div></div>
+          </div>
+          <span class="live"><i></i>Web + mobile · one platform</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="project-grid">
+        <div class="project-body">
+          <p class="when">Mar 2023 — Jul 2025</p>
+          <h3>Real-time healthcare interface</h3>
+          <p class="where">AgVa Healthcare · Noida, India</p>
+          <p class="desc">Frontend for medical devices, presenting live ventilator and device data in real time — where a stale or slow screen is not an option.</p>
+          <ul class="points">
+            <li><strong>Live device data</strong> — real-time UI for ventilators and connected devices</li>
+            <li><strong>Cross-team delivery</strong> — worked with backend and Android teams</li>
+            <li><strong>Performance</strong> — reduced frontend loading time by 25%</li>
+          </ul>
+          <ul class="tags"><li>Real-time UI</li><li>Live device data</li><li>Performance</li></ul>
+        </div>
+        <div class="panel" aria-hidden="true">
+          <div class="mock">
+            <div class="bar"><i></i><i></i><i></i></div>
+            <svg class="wave" viewBox="0 0 320 110" role="img" aria-label="Illustrative live waveform">
+              <line class="grid-line" x1="0" y1="28" x2="320" y2="28"/>
+              <line class="grid-line" x1="0" y1="55" x2="320" y2="55"/>
+              <line class="grid-line" x1="0" y1="82" x2="320" y2="82"/>
+              <path class="trace" d="M0,78 C30,78 40,30 70,30 C100,30 105,78 140,78 C170,78 180,30 210,30 C240,30 245,78 280,78 L320,78"/>
+              <path class="trace2" d="M0,92 L60,92 L78,58 L96,92 L170,92 L188,58 L206,92 L280,92 L298,58 L320,92"/>
+            </svg>
+          </div>
+          <div class="metric">
+            <div class="num">−25%</div>
+            <div class="cap">frontend loading time, through performance work on the production interface</div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="sec-head"><span class="no">04</span><h2>Experience</h2></div>
+    <ol class="timeline">
+      <li>
+        <p class="when">Apr 2026 — Present</p>
+        <h3>Freelance Developer — E-commerce Platform</h3>
+        <p class="org">Web + mobile</p>
+        <p class="desc">End-to-end ownership of an e-commerce platform: requirements and design, REST API and MongoDB design, implementation, and delivery.</p>
+      </li>
+      <li>
+        <p class="when">Mar 2023 — Jul 2025</p>
+        <h3>Frontend Developer</h3>
+        <p class="org">AgVa Healthcare · Noida, India</p>
+        <p class="desc">Built real-time interfaces displaying live ventilator and device data, collaborating with backend and Android teams. Reduced frontend loading time by 25%.</p>
+      </li>
+      <li>
+        <p class="when">Aug 2022 — Jan 2023</p>
+        <h3>Intern</h3>
+        <p class="org">AAA2 Innovate</p>
+        <p class="desc">Frontend development internship — the start of my professional engineering career.</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="sec-head"><span class="no">05</span><h2>Education &amp; languages</h2></div>
+    <div class="edu-grid">
+      <div class="edu">
+        <p class="when">Jul 2025 — Present</p>
+        <h3>Japanese Language Studies</h3>
+        <p class="org">Kyoshi Language Academy · Shinjuku, Tokyo</p>
+        <p class="note">Currently studying Japanese in Tokyo, alongside freelance development work.</p>
+      </div>
+      <div class="edu">
+        <p class="when">2018 — 2022</p>
+        <h3>B.Tech, Mechanical Engineering</h3>
+        <p class="org">J.C. Bose University</p>
+        <p class="note">Graduated with a CGPA of 7.5, before moving into software development.</p>
+      </div>
+    </div>
+    <div class="lang-row">
+      <span class="lang">English <span>· business level</span></span>
+      <span class="lang">Japanese <span>· currently studying</span></span>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" style="border-top:none;padding-top:8px">
+    <div class="contact">
+      <h2>Let's build something fast and reliable.</h2>
+      <p>I'm based in Tokyo and happy to discuss frontend roles, freelance projects, or anything in between. The quickest way to reach me is email.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="mailto:rohanranag1999@gmail.com?subject=Hello%20Rohan">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          Send an email
+        </a>
+        <button class="btn btn-ghost" type="button" id="copyEmail">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy email address
+        </button>
+      </div>
+      <p class="email-line">rohanranag1999@gmail.com · Tokyo, Japan</p>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Rohan Rana</span>
+    <span>Frontend Developer · Tokyo, Japan</span>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var btn = document.getElementById('copyEmail');
+  var toast = document.getElementById('toast');
+  var timer = null;
+  function show(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(function(){ toast.classList.remove('show'); }, 2600);
+  }
+  btn.addEventListener('click', function(){
+    var email = 'rohanranag1999@gmail.com';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).then(function(){
+        show('Email address copied: ' + email);
+      }, function(){
+        show(email);
+      });
+    } else {
+      show(email);
+    }
+  });
+})();
+</script>
+</body>
+</html>
