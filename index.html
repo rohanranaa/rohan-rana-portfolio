@@ -158,6 +158,10 @@
   }
   .tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
   .tags li{border:1px solid var(--line);color:var(--muted);font-size:.84rem;font-weight:700;padding:5px 12px;border-radius:999px}
+  .project-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:24px}
+  .project-url{font-family:"IBM Plex Mono",monospace;font-size:.84rem;color:var(--muted);word-break:break-all}
+  .timeline .project-url{display:inline-block;margin-top:10px;color:var(--indigo);text-decoration:none;font-weight:600}
+  .timeline .project-url:hover{text-decoration:underline}
 
   /* abstract UI panels (illustration, not screenshots) */
   .panel{background:var(--surface-2);border-left:1px solid var(--line);padding:34px;display:flex;flex-direction:column;justify-content:center;gap:16px}
@@ -285,7 +289,7 @@
           <div class="fact"><dt>Based in</dt><dd>Tokyo, Japan</dd></div>
           <div class="fact"><dt>Experience</dt><dd>3+ years, frontend &amp; full-stack</dd></div>
           <div class="fact"><dt>Core stack</dt><dd>React · React Native · TypeScript</dd></div>
-          <div class="fact"><dt>Languages</dt><dd>English (business) · Japanese (studying)</dd></div>
+          <div class="fact"><dt>Languages</dt><dd>English (business) · Japanese (JLPT N3)</dd></div>
           <div class="fact"><dt>Contact</dt><dd><a href="mailto:rohanranag1999@gmail.com">rohanranag1999@gmail.com</a></dd></div>
         </dl>
       </aside>
@@ -297,7 +301,7 @@
     <div class="sec-head"><span class="no">01</span><h2>About</h2></div>
     <div class="about-grid">
       <div>
-        <p>I'm a frontend developer with <strong>over three years of experience</strong> across frontend and full-stack development, now based in Tokyo and studying Japanese at Kyoshi Language Academy in Shinjuku.</p>
+        <p>I'm a frontend developer with <strong>over three years of experience</strong> across frontend and full-stack development, now based in Tokyo, with Japanese at <strong>JLPT N3</strong> level, studying at Kyoshi Language Academy in Shinjuku.</p>
         <p>At <strong>AgVa Healthcare</strong> in Noida, I built real-time interfaces that display live ventilator and medical-device data, working closely with backend and Android teams — and reduced frontend loading time by <strong>25%</strong>.</p>
         <p>Since April 2026 I've been building a <strong>freelance e-commerce platform</strong> across web and mobile with full end-to-end ownership: requirements and design, REST API and MongoDB design, implementation, and delivery.</p>
       </div>
@@ -355,13 +359,19 @@
           <p class="when">Apr 2026 — Present</p>
           <h3>E-commerce platform</h3>
           <p class="where">Freelance · Web + mobile</p>
-          <p class="desc">A complete e-commerce platform spanning web and mobile, built and delivered single-handedly from first requirements to release.</p>
+          <p class="desc">A complete e-commerce shopping platform spanning web and mobile, built and delivered single-handedly from first requirements to release. The live shopping site is available to visit below.</p>
           <ul class="points">
             <li><strong>End-to-end ownership</strong> — requirements gathering and product design</li>
             <li><strong>API &amp; data design</strong> — REST API and MongoDB schema design</li>
             <li><strong>Implementation &amp; delivery</strong> — built and shipped across web and mobile</li>
           </ul>
           <ul class="tags"><li>Web</li><li>Mobile</li><li>REST APIs</li><li>MongoDB</li></ul>
+          <div class="project-actions">
+            <a class="btn btn-primary" href="https://uushop.netlify.app/" target="_blank" rel="noopener noreferrer">Visit live site
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+            </a>
+            <span class="project-url">uushop.netlify.app</span>
+          </div>
         </div>
         <div class="panel" aria-hidden="true">
           <div class="mock">
@@ -370,7 +380,7 @@
             <div class="row"><div class="thumb alt"></div><div class="lines"><i></i><i class="short"></i></div></div>
             <div class="row"><div class="thumb"></div><div class="lines"><i></i><i class="short"></i></div></div>
           </div>
-          <span class="live"><i></i>Web + mobile · one platform</span>
+          <span class="live"><i></i>Live · uushop.netlify.app</span>
         </div>
       </div>
     </article>
@@ -418,6 +428,7 @@
         <h3>Freelance Developer — E-commerce Platform</h3>
         <p class="org">Web + mobile</p>
         <p class="desc">End-to-end ownership of an e-commerce platform: requirements and design, REST API and MongoDB design, implementation, and delivery.</p>
+        <a class="project-url" href="https://uushop.netlify.app/" target="_blank" rel="noopener noreferrer">uushop.netlify.app ↗</a>
       </li>
       <li>
         <p class="when">Mar 2023 — Jul 2025</p>
@@ -442,7 +453,7 @@
         <p class="when">Jul 2025 — Present</p>
         <h3>Japanese Language Studies</h3>
         <p class="org">Kyoshi Language Academy · Shinjuku, Tokyo</p>
-        <p class="note">Currently studying Japanese in Tokyo, alongside freelance development work.</p>
+        <p class="note">Japanese at <strong>JLPT N3</strong> level. Currently studying Japanese in Tokyo, alongside freelance development work.</p>
       </div>
       <div class="edu">
         <p class="when">2018 — 2022</p>
@@ -453,7 +464,7 @@
     </div>
     <div class="lang-row">
       <span class="lang">English <span>· business level</span></span>
-      <span class="lang">Japanese <span>· currently studying</span></span>
+      <span class="lang">Japanese <span>· JLPT N3</span></span>
     </div>
   </section>
 
